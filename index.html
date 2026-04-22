@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediTrack AI – SDG 3 Good Health</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="logo">
+      MediTrack AI
+      <span>SDG 3 · Good Health</span>
+    </div>
+    <nav>
+      <button class="nav-item active" onclick="nav('dashboard', this)">
+        <span class="ni">◼</span> Dashboard
+      </button>
+      <button class="nav-item" onclick="nav('medications', this)">
+        <span class="ni">◈</span> Medications
+      </button>
+      <button class="nav-item" onclick="nav('reminders', this)">
+        <span class="ni">◷</span> Reminders
+      </button>
+      <button class="nav-item" onclick="nav('vitals', this)">
+        <span class="ni">♥</span> Vitals
+      </button>
+      <button class="nav-item" onclick="nav('ai', this)">
+        <span class="ni">✦</span> AI Assistant
+      </button>
+      <button class="nav-item" onclick="nav('profile', this)">
+        <span class="ni">◉</span> Profile
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="page active" id="page-dashboard">
+      <div class="header-bar">
+        <div>
+          <div class="welcome">Good morning,</div>
+          <div class="page-title">Priya Sharma</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="sdg-badge">⬡ UN SDG Goal 3</div>
+          <div class="avatar">PS</div>
+        </div>
+      </div>
+
+      <div class="grid4" style="margin-bottom:1rem">
+        <div class="stat">
+          <div class="label">Adherence</div>
+          <div class="val green">87%</div>
+          <div class="sub">This week</div>
+        </div>
+        <div class="stat">
+          <div class="label">Medications</div>
+          <div class="val">5</div>
+          <div class="sub">Active prescriptions</div>
+        </div>
+        <div class="stat">
+          <div class="label">Missed Today</div>
+          <div class="val red">1</div>
+          <div class="sub">Metformin 8 AM</div>
+        </div>
+        <div class="stat">
+          <div class="label">Next Dose</div>
+          <div class="val sm">2:00 PM</div>
+          <div class="sub">Atorvastatin</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Today's Schedule</h3>
+          <div class="med-row">
+            <div class="med-info">
+              <div class="name"><span class="dot red"></span>Metformin 500mg</div>
+              <div class="dose">8:00 AM · With breakfast</div>
+            </div>
+            <span class="badge badge-red">Missed</span>
+          </div>
+          <div class="med-row">
+            <div class="med-info">
+              <div class="name"><span class="dot green"></span>Lisinopril 10mg</div>
+              <div class="dose">10:00 AM · Before meals</div>
+            </div>
+            <span class="badge badge-green">Taken</span>
+          </div>
+          <div class="med-row">
+            <div class="med-info">
+              <div class="name"><span class="dot amber"></span>Atorvastatin 20mg</div>
+              <div class="dose">2:00 PM · After lunch</div>
+            </div>
+            <button class="check-btn" id="cb1" onclick="markDone('cb1')">○</button>
+          </div>
+          <div class="med-row">
+            <div class="med-info">
+              <div class="name"><span class="dot amber"></span>Vitamin D 1000IU</div>
+              <div class="dose">2:00 PM · With meal</div>
+            </div>
+            <button class="check-btn" id="cb2" onclick="markDone('cb2')">○</button>
+          </div>
+          <div class="med-row">
+            <div class="med-info">
+              <div class="name"><span class="dot amber"></span>Metformin 500mg</div>
+              <div class="dose">8:00 PM · With dinner</div>
+            </div>
+            <button class="check-btn" id="cb3" onclick="markDone('cb3')">○</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="tip-card">
+            <h3>AI Health Tip</h3>
+            <p>Your blood pressure readings this week show a slight upward trend. Consider reducing sodium intake and taking a 15-minute walk after dinner. Your Lisinopril is most effective when taken consistently.</p>
+          </div>
+          <div class="card">
+            <h3>Weekly Adherence</h3>
+            <div class="progress-label"><span>Mon</span><span>100%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            <div class="progress-label"><span>Tue</span><span>80%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+            <div class="progress-label"><span>Wed</span><span>100%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            <div class="progress-label"><span>Today</span><span>60%</span></div>
+            <div class="progress-bar"><div class="progress-fill amber" style="width:60%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MEDICATIONS ===== -->
+    <div class="page" id="page-medications">
+      <div class="page-title">Medications</div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Active Prescriptions</h3>
+            <button class="btn btn-primary sm" onclick="document.getElementById('med-form').scrollIntoView({behavior:'smooth'})">+ Add</button>
+          </div>
+          <div class="med-row">
+            <div>
+              <div class="name">Metformin 500mg</div>
+              <div class="dose">Twice daily · Diabetes</div>
+              <span class="badge badge-green" style="margin-top:6px;display:inline-block">Active</span>
+            </div>
+            <div class="refill-info"><div class="sub">Refill by</div><div class="refill-date red">May 2</div></div>
+          </div>
+          <div class="med-row">
+            <div>
+              <div class="name">Lisinopril 10mg</div>
+              <div class="dose">Once daily · Hypertension</div>
+              <span class="badge badge-green" style="margin-top:6px;display:inline-block">Active</span>
+            </div>
+            <div class="refill-info"><div class="sub">Refill by</div><div class="refill-date">May 20</div></div>
+          </div>
+          <div class="med-row">
+            <div>
+              <div class="name">Atorvastatin 20mg</div>
+              <div class="dose">Once daily · Cholesterol</div>
+              <span class="badge badge-green" style="margin-top:6px;display:inline-block">Active</span>
+            </div>
+            <div class="refill-info"><div class="sub">Refill by</div><div class="refill-date">Jun 1</div></div>
+          </div>
+          <div class="med-row">
+            <div>
+              <div class="name">Vitamin D 1000IU</div>
+              <div class="dose">Once daily · Supplement</div>
+              <span class="badge badge-blue" style="margin-top:6px;display:inline-block">Supplement</span>
+            </div>
+            <div class="refill-info"><div class="sub">Refill by</div><div class="refill-date">Jul 10</div></div>
+          </div>
+          <div class="med-row">
+            <div>
+              <div class="name">Aspirin 75mg</div>
+              <div class="dose">Once daily · Heart health</div>
+              <span class="badge badge-green" style="margin-top:6px;display:inline-block">Active</span>
+            </div>
+            <div class="refill-info"><div class="sub">Refill by</div><div class="refill-date">May 15</div></div>
+          </div>
+        </div>
+
+        <div id="med-form" class="card">
+          <h3>Add New Medication</h3>
+          <div class="form-group"><label>Medication Name</label><input type="text" id="med-name" placeholder="e.g. Metformin 500mg"/></div>
+          <div class="form-row">
+            <div class="form-group"><label>Dosage</label><input type="text" id="med-dose" placeholder="e.g. 500mg"/></div>
+            <div class="form-group"><label>Frequency</label>
+              <select><option>Once daily</option><option>Twice daily</option><option>Three times daily</option><option>As needed</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Category</label>
+              <select><option>Prescription</option><option>Supplement</option><option>OTC</option></select>
+            </div>
+            <div class="form-group"><label>Refill Date</label><input type="date"/></div>
+          </div>
+          <div class="form-group"><label>Instructions</label><input type="text" placeholder="e.g. Take with food"/></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" onclick="addMed()">Save Medication</button>
+            <button class="btn btn-outline" onclick="">Cancel</button>
+          </div>
+          <div id="med-success" class="success-msg" style="display:none">Medication added successfully!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REMINDERS ===== -->
+    <div class="page" id="page-reminders">
+      <div class="page-title">Reminders</div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Today's Reminders</h3>
+          <div class="reminder-item missed">
+            <div class="reminder-time red">8 AM</div>
+            <div><div class="name">Metformin 500mg</div><div class="dose">With breakfast · <span class="red">Missed</span></div></div>
+          </div>
+          <div class="reminder-item taken">
+            <div class="reminder-time">10 AM</div>
+            <div><div class="name">Lisinopril 10mg</div><div class="dose">Before meals · <span class="green">Taken</span></div></div>
+          </div>
+          <div class="reminder-item">
+            <div class="reminder-time">2 PM</div>
+            <div><div class="name">Atorvastatin + Vitamin D</div><div class="dose">After lunch · Pending</div></div>
+          </div>
+          <div class="reminder-item">
+            <div class="reminder-time">8 PM</div>
+            <div><div class="name">Metformin 500mg</div><div class="dose">With dinner · Pending</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Set New Reminder</h3>
+          <div class="form-group"><label>Select Medication</label>
+            <select><option>Metformin 500mg</option><option>Lisinopril 10mg</option><option>Atorvastatin 20mg</option><option>Vitamin D 1000IU</option><option>Aspirin 75mg</option></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Time</label><input type="time" value="08:00"/></div>
+            <div class="form-group"><label>Repeat</label>
+              <select><option>Daily</option><option>Weekdays</option><option>Weekly</option><option>Custom</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Notification Type</label>
+            <select><option>Push notification</option><option>SMS alert</option><option>Email</option><option>All channels</option></select>
+          </div>
+          <div class="form-group"><label>Special Instruction</label><input type="text" placeholder="e.g. Take with a full glass of water"/></div>
+          <button class="btn btn-primary" onclick="saveReminder()" style="width:100%">Save Reminder</button>
+          <div id="rem-success" class="success-msg" style="display:none">Reminder saved! You'll be notified on time.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VITALS ===== -->
+    <div class="page" id="page-vitals">
+      <div class="page-title">Vitals Tracking</div>
+      <div class="grid4" style="margin-bottom:1rem">
+        <div class="stat"><div class="label">Blood Pressure</div><div class="val sm">128/82</div><div class="sub"><span class="badge badge-amber">Slightly high</span></div></div>
+        <div class="stat"><div class="label">Blood Sugar</div><div class="val sm">98</div><div class="sub"><span class="badge badge-green">Normal</span></div></div>
+        <div class="stat"><div class="label">Heart Rate</div><div class="val sm">74</div><div class="sub"><span class="badge badge-green">Normal</span></div></div>
+        <div class="stat"><div class="label">Weight</div><div class="val sm">72kg</div><div class="sub"><span class="badge badge-green">On track</span></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Log Today's Vitals</h3>
+          <div class="form-group"><label>Systolic / Diastolic (mmHg)</label>
+            <div style="display:grid;grid-template-columns:1fr 20px 1fr;align-items:center;gap:8px">
+              <input type="number" placeholder="120" id="sys"/>
+              <span style="text-align:center;color:#888">/</span>
+              <input type="number" placeholder="80" id="dia"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Blood Sugar (mg/dL)</label><input type="number" placeholder="100" id="bsugar"/></div>
+            <div class="form-group"><label>Heart Rate (bpm)</label><input type="number" placeholder="72" id="hr"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Weight (kg)</label><input type="number" placeholder="72" id="wt"/></div>
+            <div class="form-group"><label>Time Logged</label><input type="time" value="09:30"/></div>
+          </div>
+          <button class="btn btn-primary" onclick="logVital()" style="width:100%">Log Vitals</button>
+          <div id="vital-success" class="success-msg" style="display:none">Vitals logged! AI analysis updating...</div>
+        </div>
+        <div class="card">
+          <h3>AI-Generated Insights</h3>
+          <div class="insight-row">
+            <div class="insight-icon amber">▲</div>
+            <div>
+              <div class="name">Blood pressure trending up</div>
+              <div class="dose">Your BP has increased by 8 points this week. Limit sodium and consider a 20-min walk daily.</div>
+            </div>
+          </div>
+          <div class="insight-row">
+            <div class="insight-icon green">✓</div>
+            <div>
+              <div class="name">Blood sugar well controlled</div>
+              <div class="dose">Fasting glucose is in normal range. Metformin appears effective.</div>
+            </div>
+          </div>
+          <div class="insight-row">
+            <div class="insight-icon blue">i</div>
+            <div>
+              <div class="name">Doctor checkup due</div>
+              <div class="dose">Quarterly HbA1c test is due in 2 weeks. Schedule with Dr. Mehta.</div>
+            </div>
+          </div>
+          <div class="insight-row">
+            <div class="insight-icon green">♥</div>
+            <div>
+              <div class="name">Heart rate is healthy</div>
+              <div class="dose">Resting HR of 74 bpm is optimal for your age group.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AI ASSISTANT ===== -->
+    <div class="page" id="page-ai">
+      <div class="page-title">AI Health Assistant</div>
+      <div class="grid2">
+        <div class="card" style="display:flex;flex-direction:column">
+          <h3>Ask Your Health Assistant</h3>
+          <div class="chat-wrap" id="chat-box">
+            <div class="msg msg-ai">Hello Priya! I'm your MediTrack AI assistant. I can help you understand your medications, interpret your vitals, and provide personalized health tips. How can I help you today?</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-inp" placeholder="Ask about medications, symptoms, vitals..." onkeydown="if(event.key==='Enter')sendChat()"/>
+            <button class="btn btn-primary" onclick="sendChat()">Send</button>
+          </div>
+          <div style="margin-top:10px">
+            <div style="font-size:12px;color:#888;margin-bottom:6px">Quick questions:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button class="btn btn-outline sm" onclick="quickQ('What are the side effects of Metformin?')">Metformin side effects</button>
+              <button class="btn btn-outline sm" onclick="quickQ('How can I lower my blood pressure naturally?')">Lower BP naturally</button>
+              <button class="btn btn-outline sm" onclick="quickQ('What should I eat to control blood sugar?')">Diet for diabetes</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="card">
+            <h3>Medication Interaction Check</h3>
+            <div class="form-group"><label>Medication 1</label>
+              <select id="int1"><option>Metformin</option><option>Lisinopril</option><option>Atorvastatin</option><option>Aspirin</option></select>
+            </div>
+            <div class="form-group"><label>Medication 2</label>
+              <select id="int2"><option>Aspirin</option><option>Metformin</option><option>Lisinopril</option><option>Atorvastatin</option></select>
+            </div>
+            <button class="btn btn-primary" onclick="checkInteraction()" style="width:100%">Check Interaction</button>
+            <div id="int-result" class="success-msg" style="display:none"></div>
+          </div>
+          <div class="card">
+            <h3>AI Health Report</h3>
+            <div class="report-box">
+              Patient: Priya Sharma · Age 42<br/>
+              Conditions: Type 2 Diabetes, Hypertension<br/>
+              Adherence this week: 87%<br/>
+              BP trend: Slightly elevated (128/82)<br/>
+              Sugar: Controlled (98 mg/dL)<br/>
+              Key concern: 1 missed Metformin dose
+            </div>
+            <button class="btn btn-outline" style="width:100%;margin-top:10px;font-size:13px">Export as PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE ===== -->
+    <div class="page" id="page-profile">
+      <div class="page-title">My Profile</div>
+      <div class="grid2">
+        <div class="card">
+          <div class="profile-header">
+            <div class="profile-big">PS</div>
+            <div>
+              <div style="font-size:18px;font-weight:500">Priya Sharma</div>
+              <div style="font-size:13px;color:#888;margin-top:2px">priya.sharma@email.com</div>
+              <span class="badge badge-green" style="margin-top:6px;display:inline-block">Active patient</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Age</label><input type="number" value="42"/></div>
+            <div class="form-group"><label>Gender</label><select><option>Female</option><option>Male</option><option>Other</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Height (cm)</label><input type="number" value="162"/></div>
+            <div class="form-group"><label>Weight (kg)</label><input type="number" value="72"/></div>
+          </div>
+          <div class="form-group"><label>Blood Group</label><select><option>B+</option><option>A+</option><option>O+</option><option>AB+</option></select></div>
+          <div class="form-group"><label>Emergency Contact</label><input type="text" value="Raj Sharma · +91-98765-43210"/></div>
+          <div class="form-group"><label>Primary Doctor</label><input type="text" value="Dr. Anita Mehta, Apollo Clinic"/></div>
+          <button class="btn btn-primary" onclick="saveProfile()" style="width:100%">Save Profile</button>
+          <div id="prof-success" class="success-msg" style="display:none">Profile updated!</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="card">
+            <h3>Medical Conditions</h3>
+            <div class="tags-wrap"><span class="tag">Type 2 Diabetes</span><span class="tag">Hypertension</span><span class="tag">High Cholesterol</span><span class="tag">Vitamin D Deficiency</span></div>
+            <input type="text" placeholder="Add condition..." style="margin-top:8px"/>
+          </div>
+          <div class="card">
+            <h3>Allergies</h3>
+            <div class="tags-wrap"><span class="tag danger">Penicillin</span><span class="tag danger">Sulfa drugs</span></div>
+            <input type="text" placeholder="Add allergy..." style="margin-top:8px"/>
+          </div>
+          <div class="card">
+            <h3>App Statistics</h3>
+            <div class="vital-row"><span>Days tracked</span><span class="green fw500">127</span></div>
+            <div class="vital-row"><span>Overall adherence</span><span class="green fw500">89%</span></div>
+            <div class="vital-row"><span>Vitals logged</span><span class="fw500">84</span></div>
+            <div class="vital-row"><span>AI chats</span><span class="fw500">31</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
